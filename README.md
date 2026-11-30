@@ -127,6 +127,46 @@ Abre una terminal en la carpeta que contiene este README y docker-compose.yml:
 
 
 docker compose up --build
+
+En Windows, puedes iniciar en segundo plano y después consultar el enlace con
+dos comandos:
+
+```powershell
+docker compose up --build -d
+.\url.ps1
+```
+
+`url.ps1` solo consulta el puerto publicado del frontend y muestra, por ejemplo,
+`URL de MiniAula: http://localhost:8081`. No inicia, reconstruye ni detiene los
+servicios, ni abre el navegador. La URL se adapta al puerto configurado. Mostrar
+el enlace no es una comprobación de salud: puedes revisar los servicios con
+`docker compose ps`.
+
+Si prefieres iniciar y esperar a que todo esté listo en un solo paso:
+
+```powershell
+.\iniciar.ps1
+```
+
+Este iniciador ejecuta `docker compose up --build -d --wait`, espera a que los
+servicios estén listos y consulta el puerto publicado del frontend. En esta
+computadora mostrará `MiniAula lista: http://localhost:8081`; si se utiliza otro
+puerto, el mensaje se adapta sin modificar el script. No abre el navegador
+automáticamente ni borra los datos.
+
+Si PowerShell bloquea la ejecución del archivo, puedes permitirla solo para ese
+proceso, sin cambiar la directiva del sistema:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar.ps1
+```
+
+Para permitir solo la consulta del enlace, utiliza `url.ps1` en lugar de
+`iniciar.ps1` en ese comando.
+
+El comando directo de Docker sigue disponible. Con `-d`, Docker no muestra los
+registros de los contenedores; el enlace lo muestran los scripts de PowerShell.
+
 Direcciones por defecto, si no se personalizan los puertos del .env:
 
 Aplicación: http://localhost:8080
